@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alcohol Academy — Beverage Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfdfc;--ink:#0f4a41;--soft:#4d6863;--line:#d7e5e1;--panel:#eef7f4;--gold:#a9741c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.brand,.price{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.12}
+h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:16px}
+h3{font-size:1.3rem;margin-bottom:6px}
+p{color:var(--soft);max-width:62ch}
+a{color:inherit}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:66px}
+.brand{font-size:1.25rem;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav ul a{text-decoration:none}
+#menu{display:none}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:12px 22px;font:600 1rem Inter,sans-serif;text-decoration:none;cursor:pointer}
+.ghost{background:none;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:60px 0}
+.hero p{font-size:1.15rem;margin:22px 0 28px}
+.note{font-size:.85rem;margin-top:18px}
+figure{text-align:center}
+figure svg{width:min(260px,75%);height:auto;display:block;margin:0 auto 14px}
+#bottle{transform-box:fill-box;transform-origin:50% 90%;animation:rock 6s ease-in-out infinite}
+.bubble{stroke:#c98a22;fill:#fff;opacity:0;animation:rise 4s linear infinite}
+.yeast{animation:bob 3s ease-in-out infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 3.5s infinite}
+.sugar{fill:#fff;stroke:#8a6414;animation:eat 3s ease-in infinite}
+@keyframes bob{50%{transform:translate(4px,-10px) rotate(9deg)}}
+@keyframes blink{46%,54%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@keyframes eat{0%{opacity:0;transform:translate(22px,-14px)}30%{opacity:1}100%{opacity:0;transform:translate(0,0) scale(.3)}}
+@keyframes rock{50%{transform:rotate(7deg)}0%,100%{transform:rotate(-7deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-190px);opacity:0}}
+figcaption{font-size:.85rem;color:var(--soft);margin-top:10px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.list{margin-top:32px}
+.row{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+code{display:block;margin-top:10px;background:var(--panel);padding:10px 14px;color:var(--ink);white-space:normal}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+.three>div{border-top:3px solid var(--ink);padding-top:16px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 20px;margin-top:36px;text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
+caption{caption-side:bottom;text-align:left;font-size:.8rem;color:var(--soft);padding-top:6px}
+.cert{margin-top:14px;padding:20px 12px;text-align:center;background:#fff;border:5px double var(--gold)}
+.cert p{margin:4px auto;font-size:.85rem}
+.medal{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--gold);outline:1px dashed var(--gold);outline-offset:5px;display:grid;place-items:center;font-size:2.4rem}
+.badges p{margin:auto;font-size:.9rem}
+.join{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.price{font-size:5rem;margin:12px 0}
+.join ul{padding-left:18px}
+form{background:var(--panel);padding:28px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+input,select{width:100%;padding:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.check{display:flex;gap:10px;font-weight:400}
+.check input{width:auto}
+#msg{font-weight:600;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:.9rem}
+.js .reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:760px){
+.hero,.join,.row,.three{grid-template-columns:1fr}
+.badges{grid-template-columns:repeat(2,1fr)}
+#menu{display:block;padding:8px 14px}
+nav ul{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);padding:18px;border-bottom:1px solid var(--line)}
+nav ul.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bottle,#bottle *{animation:none!important}.bubble{opacity:.7}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="#top">Alcohol Academy</a>
+<button id="menu" class="btn ghost" aria-expanded="false" aria-controls="links">Menu</button>
+<ul id="links">
+<li><a href="#learn">Learn</a></li>
+<li><a href="#who">Who it’s for</a></li>
+<li><a href="#game">Game Zone</a></li>
+<li><a href="#badges">Badges</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a class="btn" href="#enroll">Enroll</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Alcohol Academy — Beverage Technology</h1>
+<p>An interactive learning app about the science of beverages, from a single yeast cell to the finished bottle.</p>
+<a class="btn" href="#enroll">Enroll for RM10</a> <a class="btn ghost" href="#learn">See the lessons</a>
+<p class="note">Education only. We do not sell alcohol or encourage drinking. In Malaysia, the legal drinking age is 21.</p>
+</div>
+<figure>
+<svg viewBox="0 0 200 420" role="img" aria-label="Rocking bottle with cartoon yeast eating sugar and releasing carbon dioxide bubbles">
+<g id="bottle">
+<path id="shape" d="M80 30h40v90c0 30 40 45 40 95v170q0 15-15 15H55q-15 0-15-15V215c0-50 40-65 40-95z" fill="#d8f0e8" stroke="#a9741c" stroke-width="3"/>
+<path d="M43 210q28-12 57 0t57 0v174q0 13-13 13H56q-13 0-13-13z" fill="#f6c667"/>
+<rect x="76" y="12" width="48" height="22" rx="3" fill="#a9741c"/>
+<g>
+<circle class="bubble" cx="65" cy="380" r="6"/>
+<circle class="bubble" cx="95" cy="385" r="4" style="animation-delay:-1s"/>
+<circle class="bubble" cx="130" cy="378" r="7" style="animation-delay:-2s"/>
+<circle class="bubble" cx="110" cy="370" r="3" style="animation-delay:-3s"/>
+<circle class="bubble" cx="80" cy="375" r="5" style="animation-delay:-2.5s"/>
+<circle class="bubble" cx="140" cy="388" r="4" style="animation-delay:-.5s"/>
+</g>
+<rect x="55" y="270" width="90" height="60" fill="#f2f4f4"/>
+<g transform="translate(72 240) scale(1)"><g class="yeast" style="animation-delay:-0s"><circle cx="14" cy="-13" r="8" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><circle r="18" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><g class="eyes" fill="#3a2a08"><circle cx="-6" cy="-4" r="3"/><circle cx="6" cy="-4" r="3"/></g><path d="M-7 5q7 9 14 0z" fill="#8c2f45"/><circle cx="-11" cy="4" r="3" fill="#f39a8c"/><circle cx="11" cy="4" r="3" fill="#f39a8c"/></g></g><g transform="translate(128 252) scale(0.85)"><g class="yeast" style="animation-delay:-1.2s"><circle cx="14" cy="-13" r="8" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><circle r="18" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><g class="eyes" fill="#3a2a08"><circle cx="-6" cy="-4" r="3"/><circle cx="6" cy="-4" r="3"/></g><path d="M-7 5q7 9 14 0z" fill="#8c2f45"/><circle cx="-11" cy="4" r="3" fill="#f39a8c"/><circle cx="11" cy="4" r="3" fill="#f39a8c"/></g></g><g transform="translate(74 358) scale(0.9)"><g class="yeast" style="animation-delay:-2s"><circle cx="14" cy="-13" r="8" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><circle r="18" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><g class="eyes" fill="#3a2a08"><circle cx="-6" cy="-4" r="3"/><circle cx="6" cy="-4" r="3"/></g><path d="M-7 5q7 9 14 0z" fill="#8c2f45"/><circle cx="-11" cy="4" r="3" fill="#f39a8c"/><circle cx="11" cy="4" r="3" fill="#f39a8c"/></g></g><g transform="translate(126 355) scale(1)"><g class="yeast" style="animation-delay:-0.6s"><circle cx="14" cy="-13" r="8" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><circle r="18" fill="#ffe9a8" stroke="#8a6414" stroke-width="2"/><g class="eyes" fill="#3a2a08"><circle cx="-6" cy="-4" r="3"/><circle cx="6" cy="-4" r="3"/></g><path d="M-7 5q7 9 14 0z" fill="#8c2f45"/><circle cx="-11" cy="4" r="3" fill="#f39a8c"/><circle cx="11" cy="4" r="3" fill="#f39a8c"/></g></g><g transform="translate(86 232)"><rect class="sugar" width="9" height="9" rx="2" style="animation-delay:-0s"/></g><g transform="translate(138 240)"><rect class="sugar" width="9" height="9" rx="2" style="animation-delay:-1s"/></g><g transform="translate(86 350)"><rect class="sugar" width="9" height="9" rx="2" style="animation-delay:-2s"/></g><g transform="translate(138 345)"><rect class="sugar" width="9" height="9" rx="2" style="animation-delay:-1.5s"/></g>
+<text x="100" y="306" text-anchor="middle" font-family="Fraunces,serif" font-size="20" fill="#0f3b36">CO₂</text>
+</g>
+</svg>
+<button id="boost" class="btn ghost" aria-pressed="false">Boost fermentation rate</button>
+<figcaption id="rate" aria-live="polite">Yeast activity: normal (illustrative)</figcaption>
+</figure>
+</div>
+
+<section id="learn" class="reveal"><div class="wrap">
+<h2>An interactive learning platform</h2>
+<p>Short modules with diagrams, quick checks and worked examples.</p>
+<div class="list">
+<div class="row"><h3>Interactive learning modules</h3><p>Tap through diagrams, sort ingredients and check your understanding after each lesson.</p></div>
+<div class="row"><h3>Alcoholic fermentation</h3><div><p>See how yeast turns sugar into ethanol and carbon dioxide, and what temperature does to the pace.</p><code>C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂</code></div></div>
+<div class="row"><h3>Types of alcoholic beverages</h3><p>Compare fermented drinks such as beer, wine, cider and tapai-style rice drinks with distilled spirits.</p></div>
+<div class="row"><h3>The process</h3><p>Follow raw materials through preparation, fermentation, separation or distillation, maturation and quality control.</p></div>
+<div class="row"><h3>Blood Alcohol Content (BAC)</h3><div><p>Learn the Widmark estimate and why body size, body water and time matter. It is never a test of whether someone is safe to drive.</p><code>BAC % ≈ alcohol (g) ÷ (body weight (g) × r) × 100 − 0.015 × hours</code></div></div>
+</div>
+</div></section>
+
+<section id="who" class="reveal"><div class="wrap">
+<h2>Who it’s for</h2>
+<p>For every age and every gender. From primary school to adulthood, anyone curious can learn online on a phone, tablet or computer. Lessons match the learner’s age.</p>
+<div class="three">
+<div><h3>Explorers, 7–12</h3><p>Yeast, gas and everyday fermentation such as bread. Why alcohol is not for children, and how to say no.</p></div>
+<div><h3>Scholars, 13–17</h3><p>Fermentation chemistry, effects of alcohol on the body, health risks and peer pressure.</p></div>
+<div><h3>Adults, 18+</h3><p>Beverage types, production processes and BAC calculations.</p></div>
+</div>
+</div></section>
+
+<section id="game" class="reveal"><div class="wrap">
+<h2>Game Zone challenges</h2>
+<p>Play what you’ve learned, climb the board and earn a certificate. Coming soon.</p>
+<div class="three">
+<div><h3>Webcam Gesture Quiz</h3><p>Answer with your hand: hold up 1, 2 or 3 fingers to choose, then give a thumbs up to confirm. The camera turns on only with your permission.</p><div style="font-size:3rem;margin-top:18px" aria-hidden="true">📷 ☝️ ✌️ 👍</div></div>
+<div><h3>Leaderboard</h3><p>Compete using a nickname only.</p><table><caption>Sample scores</caption><tr><th>Rank</th><th>Nickname</th><th>Points</th></tr><tr><td>🥇</td><td>YeastHero</td><td>980</td></tr><tr><td>🥈</td><td>BubbleBee</td><td>915</td></tr><tr><td>🥉</td><td>SugarSleuth</td><td>870</td></tr></table></div>
+<div><h3>Get your certificate</h3><p>Complete the challenges to receive a certificate.</p><div class="cert"><h3>Certificate of Achievement</h3><p>awarded to</p><strong>Your Name</strong><p>Alcohol Academy — Beverage Technology</p></div></div>
+</div>
+</div></section>
+
+<section id="badges" class="reveal"><div class="wrap">
+<h2>Achievement badges</h2>
+<p>Earn badges for what you understand, never for drinking.</p>
+<div class="badges">
+<div><div class="medal" aria-hidden="true">🌱</div><h3>Yeast Rookie</h3><p>Finish your first module.</p></div>
+<div><div class="medal" aria-hidden="true">🫧</div><h3>Fermentation Scientist</h3><p>Explain where the CO₂ comes from.</p></div>
+<div><div class="medal" aria-hidden="true">🔍</div><h3>Beverage Sorter</h3><p>Classify fermented and distilled drinks.</p></div>
+<div><div class="medal" aria-hidden="true">⚙️</div><h3>Process Pro</h3><p>Put every production step in order.</p></div>
+<div><div class="medal" aria-hidden="true">🛡️</div><h3>Safety Guardian</h3><p>Pass the health and safety quiz.</p></div>
+<div><div class="medal" aria-hidden="true">🏆</div><h3>Academy Graduate</h3><p>Complete your age path.</p></div>
+</div>
+</div></section>
+
+<section id="pricing" class="reveal"><div class="wrap join">
+<div>
+<h2>One simple price</h2>
+<div class="price">RM10</div>
+<p>One-time payment per learner.</p>
+<ul><li>All lessons for your age path</li><li>Achievement badges and progress</li><li>Game Zone and certificate when they launch</li></ul>
+</div>
+<form id="enroll">
+<h3>Enroll now</h3>
+<label>Learner’s first name<input name="name" required autocomplete="given-name"></label>
+<label>Age group<select id="age" required><option value="">Choose one</option><option value="child">7–12</option><option value="teen">13–17</option><option value="adult">18 and above</option></select></label>
+<label><span id="mailLabel">Email</span><input type="email" required autocomplete="email"></label>
+<label class="check" id="consentBox" hidden><input type="checkbox" id="consent">I am the parent or guardian and I agree to this enrollment.</label>
+<button class="btn">Enroll for RM10</button>
+<p id="msg" role="status"></p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Alcohol Academy. Learn the science. Respect the law.</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id);
+
+const links=$('links'),menu=$('menu');
+const setMenu=o=>{links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!links.classList.contains('open'));
+links.onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
+
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
+  document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
+}else document.querySelectorAll('.reveal').forEach(s=>s.classList.add('in'));
+
+$('boost').onclick=function(){
+  const on=this.getAttribute('aria-pressed')!=='true';
+  this.setAttribute('aria-pressed',on);
+  this.textContent=on?'Return to normal rate':'Boost fermentation rate';
+  $('rate').textContent='Yeast activity: '+(on?'boosted':'normal')+' (illustrative)';
+  ($('bottle').getAnimations?$('bottle').getAnimations({subtree:true}):[]).forEach(a=>a.playbackRate=on?2.8:1);
+};
+
+$('age').onchange=e=>{
+  const minor=['child','teen'].includes(e.target.value);
+  $('consentBox').hidden=!minor;
+  $('consent').required=minor;
+  $('consent').checked=false;
+  $('mailLabel').textContent=minor?'Parent or guardian email':'Email';
+};
+
+$('enroll').onsubmit=e=>{
+  e.preventDefault();
+  $('msg').textContent='Form checked. This is a demo, so nothing was sent or charged.';
+};
+</script>
+</body>
+</html>
